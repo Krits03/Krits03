@@ -10,7 +10,7 @@ Nuxt 3 · Vue 3 · TypeScript · @nuxt/content · Shiki · Pinia · 部署Netlif
 - 明暗主题、本地搜索、阅读时长、目录、代码折叠
 - 文章支持 MDC 富组件（卡片 / 折叠 / 时间线 / 公式 / Mermaid / 五线谱）
 - Atom 订阅源 + OPML 友链 + 站点地图（构建期生成）
-- 侧边栏音乐播放器、本地化人机验证（Cap.js）
+- 本地化人机验证（Cap.js）
 
 ## 本地运行
 ```bash

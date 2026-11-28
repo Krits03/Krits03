@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import musicConfig from '~~/music.config'
-
 const route = useRoute()
 const contentPath = useContentPath().value
 
@@ -14,11 +12,8 @@ const asideWidgetNames = computed<WidgetName[]>(() => {
 	if (!post.value)
 		return ['blog-log']
 
-	// 文章 frontmatter 显式指定的 aside 优先；播放器统一前置到目录之上，便于边读边听
-	const aside = (post.value.meta?.aside as WidgetName[] | undefined) ?? ['toc']
-	if (!musicConfig.enable || aside.includes('music-player'))
-		return aside
-	return ['music-player', ...aside]
+	// 文章 frontmatter 显式指定的 aside 优先，未指定时默认展示目录
+	return (post.value.meta?.aside as WidgetName[] | undefined) ?? ['toc']
 })
 const { widgets } = useWidgets(asideWidgetNames)
 

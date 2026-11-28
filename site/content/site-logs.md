@@ -1,13 +1,17 @@
 ---
 title: 站点日志
 date: 2026-08-28 20:11:00
-updated: 2026-10-03 14:07:00
+updated: 2026-11-28 21:20:00
 categories: [技术]
 aside: [toc]
 tags: [Site, Logs, Vercel]
 ---
 
 记录一下本站的折腾过程，想到什么写什么，按时间倒序排 awa.
+## 2026-11-28
+
+- 移除侧边栏音乐播放器（`MusicPlayer.vue`）及其 store、配置文件.
+
 ## 2026-10-07
 
 - 站点内集成状态监测页面，移植自[imsyy-site-status](https://github.com/imsyy/site-status)
