@@ -51,7 +51,7 @@ tags: [CloudFlare-ImgBed, 图床, Cloudflare, 排障]
 {"error":"Directory not allowed"}
 ```
 
-### 当白名单非空时，请求必须带 dir  !!!
+- 当白名单非空时，请求必须带 dir  !!!
 
 
 ```
