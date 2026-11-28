@@ -4,9 +4,9 @@ const basicConfig = {
 	title: 'Kr.Zhan',
 	subtitle: 'KKrr233',
 	// 长 description 利好于 SEO
-	description: 'wkr的个人博客，分享知识，一名开源爱好者.',
+	description: 'wKr的个人博客，分享知识，一名开源爱好者.',
 	author: {
-		name: 'wkr',
+		name: 'wKr',
 		avatar: 'https://weavatar.com/avatar/66eb9d166e7d453d0cc9a01e460860df84d8b8b5683869607e58fbcf58b32f95?s=160',
 		email: 'me@wkr-dev.top',
 		homepage: 'https://www.github.com/Krits03',
@@ -95,8 +95,8 @@ const blogConfig = {
 		// Twikoo 人机验证组件（Cap widget）
 		// 已本地化到 public/site-res/cap/cap.min.js，整条 Cap 链路（组件 + wasm + 解压库）均为同源加载：
 		// 且该脚本是 defer：一旦挂起会拖到超时才放行后续脚本与 hydration，评论区会长时间停在「评论加载中...」。
-		// 更新（版本需与下面 wasm 的版本一致）：
-		// curl -sL -o public/site-res/cap/cap.min.js https://cdn.jsdelivr.net/npm/@cap.js/widget@0.1.58/cap.min.js
+		// 更新（版本需与上面 wasm 的版本一致；widget 内部写死的 wasm 版本见 CAP_CUSTOM_WASM_URL 兜底地址）：
+		// curl -sL -o public/site-res/cap/cap.min.js https://cdn.jsdelivr.net/npm/@cap.js/widget@0.1.65/cap.min.js
 		{ src: '/site-res/cap/cap.min.js', defer: true },
 		// Twikoo 评论系统
 		// 官方 2.x 的语法目标为 ES2022，最低支持 Chrome/Edge 94、Firefox 93、Safari 15.4（更低的浏览器不受支持）
