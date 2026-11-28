@@ -2,7 +2,7 @@
 title: 关于
 description: 关于我和我的博客
 date: 2026-09-26 00:05:00
-updated: 2026-09-26 00:05:00
+updated: 2026-11-28 21:25:00
 hideInfo: true
 aside: [site, about, me]
 ---
@@ -49,18 +49,7 @@ aside: [site, about, me]
 
 ## 折腾记录
 
-博客一直在改，最近一次是把评论区从单 Twikoo 扩成了 Twikoo + giscus 双系统：
-
-::link-card
----
-title: 站点双评论系统的折腾过程
-description: 从单点 Twikoo 到 Twikoo + giscus 双评论系统
-link: /2026/dual-comment-system
-class: gradient-card active
----
-::
-
-评论图床那套也写过一篇：
+博客一直在改，评论图床那套写过一篇：
 
 ::link-card
 ---
