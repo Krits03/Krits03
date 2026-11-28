@@ -1,6 +1,6 @@
 ---
 title: 删掉Cloudflare Pages 部署>100的项目
-description: 删一个不用的 Pages 项目，控制台没反应、API 报错——部署超过 100 个就删不掉。写两个 Bash 脚本清到 100 以下，顺手把项目送走。
+description: 本文真实发生，并且由AI总结过程生成
 date: 2026-11-28 19:45:00
 updated: 2026-11-28 19:55:00
 categories: [技术]
