@@ -1,5 +1,5 @@
 ---
-title: 随机图 API 排障记录：403 Directory not allowed
+title: 三月图床随机图 API 排障记录：403 Directory not allowed
 description: CloudFlare ImgBed 随机图接口 "error":"Directory not allowed" 的排查过程
 date: 2026-11-28 18:00:00
 updated: 2026-11-28 18:49:00
