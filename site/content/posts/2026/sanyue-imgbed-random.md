@@ -89,5 +89,7 @@ age: 6
 | `content` | `image` | `image,video`，逗号分隔 |
 | `orientation` | — | `landscape` / `portrait` / `square` / `auto` |
 
+
 ## 完
+
 <img src="https://img.kr-zhan.top/random?type=img&dir=/sj" alt="一张横向随机图片，来自 sj 图片集合并作为网页背景展示；画面及其中的主体会随接口请求而变化">
