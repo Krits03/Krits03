@@ -100,7 +100,7 @@ const blogConfig = {
 		{ src: '/site-res/cap/cap.min.js', defer: true },
 		// Twikoo 评论系统
 		// 官方 2.x 的语法目标为 ES2022，最低支持 Chrome/Edge 94、Firefox 93、Safari 15.4（更低的浏览器不受支持）
-		{ src: 'https://s4.zstatic.net/npm/twikoo@2.0.17/dist/twikoo.min.js', defer: true },
+		{ src: 'https://s4.zstatic.net/npm/twikoo@2.0.18/dist/twikoo.min.js', defer: true },
 	],
 
 	/** 文章统计配置 */
