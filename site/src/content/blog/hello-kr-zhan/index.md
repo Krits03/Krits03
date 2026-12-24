@@ -1,6 +1,6 @@
 ---
-title: "你好，Kr.Zhan：重新搭一个安静的博客"
-description: "把个人站点迁到 astro-erudite v2 之后，想记下这次重建的取舍，以及接下来打算在这里写些什么。"
+title: "你好，Kr.Zhan：博客新起点"
+description: "把个人站点迁到 astro-erudite。"
 date: 2026-12-24
 authors:
   - wkr
