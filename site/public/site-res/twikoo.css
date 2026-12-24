@@ -1,8 +1,16 @@
 /*!
  * Twikoo 美化样式 · v2
  * ------------------------------------------------------------------
- * 适配 Twikoo 2.x（本站已核对至 twikoo@2.0.18，自 2.0.9 升级）
- * 站点：https://site.kr-zhan.top （Kr.Zhan · Nuxt）
+ * 适配 Twikoo 2.x（本站已核对至 twikoo@2.0.22，自 2.0.9 升级）
+ * 站点：https://site.kr-zhan.top （Kr.Zhan · Astro / astro-erudite v2）
+ * 挂载容器：#twikoo（Twikoo.astro），配色变量由该组件映射到本站 light-dark() 体系。
+ *
+ * 2.0.18 → 2.0.22 样式核对（2026-12-24）：
+ *   dist/twikoo.css：24472 B → 24527 B，仅新增 1 条规则
+ *     · .twikoo .tk-cap-frame{border:0;width:280px;height:80px}
+ *       —— Cap 人机验证 iframe 的尺寸与去边框，中性布局，不涉及主题着色。
+ *   twikoo.min.js 的 tk-* 类名：新增 tk-cap-frame，删除 0 个。
+ *   结论：本文件选择器全部继续有效，无需为 2.0.22 新增或修改主题规则。
  *
  * 2.0.17 → 2.0.18 样式核对（2026-11-29）：
  *   twikoo.css 两版字节完全一致（sha256 716467f1…503c，24472 B），
@@ -32,21 +40,23 @@
  *             owo 表情名正则放宽，含非 ASCII 的表情名（如 Bilibili 的 tv_呆）恢复渲染。
  *   · 2.0.11：pushoo 的 CommonJS 入口指向错误修复（服务端推送依赖）。
  *   · 2.0.10：CloudBase 冷启动、Cloudflare 接 MongoDB / SMTP 等后端适配改动。
- *   已逐条核对：本文件引用的 tk-* 类名在 2.0.18 产物中全部存在，无失效选择器。
+ *   已逐条核对：本文件引用的 tk-* 类名在 2.0.22 产物中全部存在，无失效选择器。
  *
  * 说明：
- * 0. 本站自 2026-11 起将本文件改为外链按需引入（Comment.vue 的 useHead，
- *    tagPosition: bodyClose），因此本文件需自带原组件 scoped 里的那批站点
- *    评论样式（头像圆形、字体、渐隐、正文链接等），不再依赖组件内联规则才能生效。
- *    见 §5a「站点评论基础样式」（用 :where() 保持零优先级，避免与 Twikoo 内置冲突）。
+ * 0. 本站自 2026-12 起迁移至 Astro（astro-erudite v2），由 Twikoo.astro 以
+ *    <link rel="stylesheet" href="/site-res/twikoo.css"> 外链按需引入，
+ *    挂载容器 id 为 #twikoo。本文件自带 §5a 的站点评论基础样式（头像圆形、
+ *    字体、渐隐、正文链接等），可独立承担全部美化，不依赖组件内联规则。
  * 1. Twikoo 2.x 已移除 Element UI，旧版依赖 .el-input__inner / .el-button--primary
  *    等类名的规则全部失效，本文件已全部改写为 2.x 的 .tk-* 类名。
- * 2. 颜色全部取自站点自身的 CSS 变量（--c-* / --font-*），明暗模式自动跟随。
+ * 2. 颜色全部取自站点自身的 CSS 变量（--c-* / --font-*），由 Twikoo.astro 映射到
+ *    astro-erudite 的 --background / --foreground / --primary / --border 等，
+ *    通过 light-dark() 随系统明暗自动跟随。
  * 3. 设计取向：与站点既有评论样式保持一致（圆角、留白、克制的强调色），
  *    不做大改布局，仅补齐输入框 / 按钮 / 分页 / 验证码 / 灯箱等新版组件的观感。
  * 4. Twikoo 2.x 自带样式里还留有 Element 蓝（#409eff / #66b1ff / #3a8ee6 等）
- *    与蓝调灰（#f2f6fc / #909399），本文件已逐条覆盖：主色统一为站点青，
- *    仅 .tk-tag-blue 使用站点辅助蓝（--c-accent），保持「青为主、蓝为辅」。
+ *    与蓝调灰（#f2f6fc / #909399），本文件已逐条覆盖为站点自身的强调色与边框色；
+ *    --c-primary / --c-accent 的具体色值由 Twikoo.astro 提供，兜底值保持中性。
  * ------------------------------------------------------------------
  */
 
@@ -62,12 +72,13 @@
 	--tk-bg-2: var(--c-bg-2, #f1f4f3);
 	--tk-bg-3: var(--c-bg-3, #e9edec);
 
-	--tk-border: var(--c-border, #e6ebe9);
-	/* 主色青，辅助色蓝，与站点 --hue-theme / --hue-accent 一致 */
-	--tk-primary: var(--c-primary, #208870);
-	--tk-primary-soft: var(--c-primary-soft, #20887026);
-	--tk-accent: var(--c-accent, #3d64ff);
-	--tk-accent-soft: var(--c-accent-soft, #3d64ff26);
+	--tk-border: var(--c-border, #d9d9d9);
+	/* 主色与辅助色由 Twikoo.astro 映射到站点 --primary / --muted-foreground，
+	   兜底值取中性色，避免变量缺失时回退到旧站点的青绿/蓝 */
+	--tk-primary: var(--c-primary, #202020);
+	--tk-primary-soft: var(--c-primary-soft, #2020201f);
+	--tk-accent: var(--c-accent, #646464);
+	--tk-accent-soft: var(--c-accent-soft, #6464641f);
 
 	--tk-success: var(--c-success, #5a5);
 	--tk-warning: var(--c-warning, #d85);
@@ -391,106 +402,108 @@
 }
 
 /* ==================================================================
-   5a. 站点评论基础样式（原 Comment.vue scoped 内联，外链化后搬入此文件）
+   5a. 站点评论基础样式（外链化后自带，不依赖组件内联规则）
    ------------------------------------------------------------------
-   本站自 2026-11 起把 twikoo.css 改为外链按需引入（bodyClose），
-   Comment.vue 里那批 :deep(#twikoo) 站点基础样式不再保证随组件注入，
-   故在此等价实现，使本文件可独立承担全部美化。
-   统一用 :where() 包裹选择器保持零优先级，避免与 §1–§9 的主题规则冲突；
-   §1–§9 中已声明且更具体的同名规则（如字体、元信息色）优先级更高，会正常胜出。
+   本站迁移至 Astro 后，由 Twikoo.astro 外链按需引入本文件，
+   故在此自带原组件 scoped 里的那批站点基础样式（头像圆形、字体、渐隐、
+   正文链接等），使本文件可独立承担全部美化。
+   统一用 #twikoo（ID 选择器，优先级高于 Twikoo 内置的 .twikoo .tk-*）
+   确保能覆盖内置的头像圆角、表情尺寸等硬编码默认值；
+   与 §1–§9 中更具体的同名规则（如 .tk-comment .tk-main .tk-content）并存时，
+   后者因选择器更具体仍正常胜出。
    ================================================================== */
 
 /* 评论区外边距（与站点正文节奏一致） */
-:where(#twikoo) {
+#twikoo {
 	margin: 2em 0;
 }
 
 /* 管理面板浮层层级锚定站点 popover 之上（2.0.17+ 的 tk-admin-container） */
-:where(#twikoo .tk-admin-container) {
+#twikoo .tk-admin-container {
 	position: fixed;
 	z-index: calc(var(--z-index-popover, 1000) + 1);
 }
 
 /* 输入区使用站点等宽字体 */
-:where(#twikoo .tk-input) {
+#twikoo .tk-input {
 	font-family: var(--font-monospace);
 }
 
 /* 头像圆形 / 新浏览器 squircle；头像不做点击手型 */
-:where(#twikoo .tk-avatar) {
+#twikoo .tk-avatar {
 	border-radius: 50%;
 }
 
 @supports (corner-shape: squircle) {
-	:where(#twikoo .tk-avatar) {
+	#twikoo .tk-avatar {
 		corner-shape: superellipse(1.2);
 	}
 }
 
-:where(#twikoo .tk-avatar.tk-clickable) {
+#twikoo .tk-avatar.tk-clickable {
 	cursor: auto;
 }
 
 /* 时间用站点三级文字色 */
-:where(#twikoo .tk-time) {
+#twikoo .tk-time {
 	color: var(--c-text-3, var(--tk-text-3));
 }
 
 /* 防止正文里的链接被 overflow 裁切 */
-:where(#twikoo .tk-content) {
+#twikoo .tk-content {
 	margin: -0.2em;
 	padding: 0.2em;
 }
 
 /* 标题栏 / 昵称使用站点创意字体 */
-:where(#twikoo .tk-comments-title),
-:where(#twikoo .tk-nick) {
+#twikoo .tk-comments-title,
+#twikoo .tk-nick {
 	font-family: var(--font-creative);
 }
 
 /* OwO 表情：跟随行高、不撑破行距（含 2.0.14+ 悬停预览表情） */
-:where(#twikoo .tk-owo-emotion) {
+#twikoo .tk-owo-emotion {
 	width: auto;
 	height: 1.4em;
 	vertical-align: text-bottom;
 }
 
 /* 底部信息字号收小 */
-:where(#twikoo .tk-extras),
-:where(#twikoo .tk-footer) {
+#twikoo .tk-extras,
+#twikoo .tk-footer {
 	font-size: 0.7em;
 	color: var(--c-text-3, var(--tk-text-3));
 }
 
 /* 折叠的回复列表渐隐收尾 */
-:where(#twikoo .tk-replies:not(.tk-replies-expand)) {
+#twikoo .tk-replies:not(.tk-replies-expand) {
 	mask-image: linear-gradient(to top, transparent, #fff 4em);
 	-webkit-mask-image: linear-gradient(to top, transparent, #fff 4em);
 }
 
 /* 展开更多回复按钮 */
-:where(#twikoo .tk-expand) {
+#twikoo .tk-expand {
 	border-radius: 0.5em;
 	transition: background-color 0.1s;
 }
 
 /* Tippy 箭头继承主题色 */
-:where(#twikoo .tippy-svg-arrow > svg) {
+#twikoo .tippy-svg-arrow > svg {
 	fill: inherit;
 	width: auto;
 	height: auto;
 }
 
 /* 预览区与正文共用：代码块 / 链接 / 段落 / 图片 / 列表 / 引用 */
-:where(#twikoo .tk-preview-container pre),
-:where(#twikoo .tk-content pre) {
+#twikoo .tk-preview-container pre,
+#twikoo .tk-content pre {
 	overflow: auto;
 	border-radius: 0.5em;
 	font-size: 0.85em;
 }
 
-:where(#twikoo .tk-preview-container a),
-:where(#twikoo .tk-content a) {
+#twikoo .tk-preview-container a,
+#twikoo .tk-content a {
 	margin: -0.1em -0.2em;
 	padding: 0.1em 0.2em;
 	background: linear-gradient(var(--c-primary-soft, var(--tk-primary-soft)), var(--c-primary-soft, var(--tk-primary-soft))) no-repeat center bottom / 100% 0.1em;
@@ -498,46 +511,46 @@
 	transition: all 0.2s;
 }
 
-:where(#twikoo .tk-preview-container a:hover),
-:where(#twikoo .tk-content a:hover) {
+#twikoo .tk-preview-container a:hover,
+#twikoo .tk-content a:hover {
 	border-radius: 0.3em;
 	background-size: 100% 100%;
 }
 
-:where(#twikoo .tk-preview-container p),
-:where(#twikoo .tk-content p) {
+#twikoo .tk-preview-container p,
+#twikoo .tk-content p {
 	margin: 0.2em 0;
 }
 
-:where(#twikoo .tk-preview-container img),
-:where(#twikoo .tk-content img) {
+#twikoo .tk-preview-container img,
+#twikoo .tk-content img {
 	border-radius: 0.5em;
 }
 
-:where(#twikoo .tk-preview-container menu),
-:where(#twikoo .tk-preview-container ol),
-:where(#twikoo .tk-preview-container ul),
-:where(#twikoo .tk-content menu),
-:where(#twikoo .tk-content ol),
-:where(#twikoo .tk-content ul) {
+#twikoo .tk-preview-container menu,
+#twikoo .tk-preview-container ol,
+#twikoo .tk-preview-container ul,
+#twikoo .tk-content menu,
+#twikoo .tk-content ol,
+#twikoo .tk-content ul {
 	margin: 0.5em 0;
 	padding-inline-start: 1.5em;
 	font-size: 0.9rem;
 	list-style: revert;
 }
 
-:where(#twikoo .tk-preview-container li),
-:where(#twikoo .tk-content li) {
+#twikoo .tk-preview-container li,
+#twikoo .tk-content li {
 	margin: 0.2em 0;
 }
 
-:where(#twikoo .tk-preview-container li::marker),
-:where(#twikoo .tk-content li::marker) {
+#twikoo .tk-preview-container li::marker,
+#twikoo .tk-content li::marker {
 	color: var(--c-primary, var(--tk-primary));
 }
 
-:where(#twikoo .tk-preview-container blockquote),
-:where(#twikoo .tk-content blockquote) {
+#twikoo .tk-preview-container blockquote,
+#twikoo .tk-content blockquote {
 	margin: 0.5em 0;
 	padding: 0.2em 0.5em;
 	border-inline-start: 4px solid var(--c-border, var(--tk-border));

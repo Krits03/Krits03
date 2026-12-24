@@ -3,28 +3,32 @@
 
 <section class="comments" aria-label="评论">
   <h2>评论</h2>
-  <div id="twikoo-comment" data-twikoo></div>
+  <div id="twikoo" data-twikoo></div>
 </section>
 
 <link rel="stylesheet" href="/site-res/twikoo.css" />
 
 <style is:global>
+  /* 将 twikoo.css 的 --c-* 语义变量映射到本站的 light-dark() 配色体系 */
   :root {
     --c-text-1: var(--foreground);
     --c-text-2: var(--muted-foreground);
-    --c-text-3: var(--muted-foreground);
+    --c-text-3: var(--gray-9, var(--muted-foreground));
     --c-bg: var(--background);
     --c-bg-2: var(--gray-2);
     --c-bg-3: var(--gray-3);
+    --c-bg-a80: color-mix(in srgb, var(--background) 80%, transparent);
     --c-border: var(--border);
-    --c-primary: #208870;
-    --c-primary-soft: #20887026;
-    --c-accent: #3d64ff;
-    --c-accent-soft: #3d64ff26;
+    --c-primary: var(--primary);
+    --c-primary-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+    --c-accent: var(--muted-foreground);
+    --c-accent-soft: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
     --c-success: #4a9e6b;
     --c-warning: #c4852c;
-    --c-error: #d1494e;
+    --c-error: var(--destructive, #d1494e);
     --font-basic: var(--font-sans);
+    --font-monospace: var(--font-mono);
+    --font-creative: var(--font-sans);
   }
 </style>
 
@@ -51,12 +55,12 @@
 <script is:inline src="/site-res/cap/cap.min.js" defer></script>
 <script
   is:inline
-  src="https://s4.zstatic.net/npm/twikoo@2.0.18/dist/twikoo.min.js"
+  src="https://s4.zstatic.net/npm/twikoo@2.0.22/dist/twikoo.min.js"
   defer
 ></script>
 <script is:inline>
   const initComments = () => {
-    const el = document.getElementById("twikoo-comment")
+    const el = document.getElementById("twikoo")
     if (!el) return
     if (typeof window.twikoo === "undefined") {
       el.textContent = "评论服务暂时无法加载，请稍后刷新重试。"
@@ -64,7 +68,7 @@
     }
     window.twikoo.init({
       envId: "https://twikoo.kr-zhan.top/.netlify/functions/twikoo/",
-      el: "#twikoo-comment",
+      el: "#twikoo",
       lang: "zh-CN",
     }).catch(() => {
       el.textContent = "评论加载失败，请稍后再试。"
