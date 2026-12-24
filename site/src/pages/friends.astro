@@ -1,0 +1,155 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Twikoo from "@/components/Twikoo.astro"
+import Layout from "@/layouts/Layout.astro"
+import { FRIEND_GROUPS, MY_LINK } from "@/data/friends"
+---
+
+<Layout crumbs={[{ label: "友链", href: "/friends" }]}>
+  <MetaPage
+    slot="head"
+    title="友链"
+    description={`${MY_LINK.name} 的友链页面，收集了常来串门的独立博客与站点。`}
+  />
+  <prose-content>
+    <h1>友链</h1>
+    <p>
+      这里收录了一些我常看、也乐意互相串门的独立博客。电波通讯中，欢迎常来坐坐。
+    </p>
+
+    {FRIEND_GROUPS.map((group) => (
+        <>
+          <h2>{group.name}</h2>
+          {group.desc && <p>{group.desc}</p>}
+          <div class="friend-list">
+            {group.entries.map((friend) => (
+                <a
+                  href={friend.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="friend-card"
+                >
+                  {friend.avatar && (
+                      <img
+                        src={friend.avatar}
+                        alt=""
+                        loading="lazy"
+                        width="64"
+                        height="64"
+                      />
+                    )}
+                  <friend-info>
+                    <friend-name>
+                      {friend.name}
+                      {friend.author && friend.author !== friend.name && (
+                          <span class="friend-author">by {friend.author}</span>
+                        )}
+                    </friend-name>
+                    <p>{friend.desc}</p>
+                    <span class="friend-domain">
+                      {new URL(friend.link).hostname}
+                    </span>
+                  </friend-info>
+                </a>
+              ))}
+          </div>
+        </>
+      ))}
+
+    <h2>本站信息</h2>
+    <p>如果要互换友链，可以直接复制下面的信息：</p>
+    <table>
+      <tbody>
+        <tr><td>名称</td><td>{MY_LINK.name}</td></tr>
+        <tr><td>描述</td><td>{MY_LINK.desc}</td></tr>
+        <tr><td>网址</td><td><a href={MY_LINK.link}>{MY_LINK.link}</a></td></tr>
+        <tr>
+          <td>头像</td>
+          <td>
+            <code>{MY_LINK.avatar}</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>申请友链</h2>
+    <ul>
+      <li>原则上与多数独立博客的友链要求一致：站点可正常访问、内容以原创为主。</li>
+      <li>
+        在下方评论区留言，或发送邮件到
+        <a href="mailto:me@wkr-dev.top">me@wkr-dev.top</a>，标题注明「友链申请:
+        你的昵称」，并附上博客名称、描述、网址与头像地址。
+      </li>
+      <li>信息可能会被适当调整，以保证展示效果。</li>
+    </ul>
+  </prose-content>
+  <Twikoo />
+</Layout>
+
+<style>
+  .friend-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .friend-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-s);
+    padding: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: inherit;
+    text-decoration-line: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+
+    &:hover {
+      border-color: color-mix(in oklab, var(--foreground) 35%, var(--border));
+      background-color: color-mix(in oklab, var(--muted) 40%, transparent);
+    }
+
+    img {
+      flex-shrink: 0;
+      inline-size: 3rem;
+      block-size: 3rem;
+      border-radius: var(--radius-full);
+      object-fit: cover;
+      background-color: var(--muted);
+    }
+
+    friend-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xs);
+      min-inline-size: 0;
+    }
+
+    friend-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-3xs);
+      font-size: var(--step-0);
+      font-weight: var(--font-weight-medium);
+      color: var(--foreground);
+    }
+
+    .friend-author {
+      font-size: var(--step--1);
+      font-weight: var(--font-weight-normal);
+      color: var(--muted-foreground);
+    }
+
+    p {
+      margin: 0;
+      font-size: var(--step--1);
+      color: var(--muted-foreground);
+    }
+
+    .friend-domain {
+      font-size: var(--step--1);
+      color: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
+    }
+  }
+</style>

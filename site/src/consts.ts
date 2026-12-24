@@ -20,6 +20,7 @@ export const NAVIGATION = [
   { href: "/blog", label: "文章" },
   { href: "/tags", label: "分类" },
   { href: "/projects", label: "项目" },
+  { href: "/friends", label: "友链" },
   { href: "/about", label: "关于" },
 ]
 
