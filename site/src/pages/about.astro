@@ -1,0 +1,51 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { SITE } from "@/consts"
+---
+
+<Layout crumbs={[{ label: "关于", href: "/about" }]}>
+  <MetaPage slot="head" title="关于" />
+  <prose-content>
+    <h1>关于 Kr.Zhan</h1>
+    <p>
+      Kr.Zhan 是 wKr 的个人博客，起动于 {SITE.since}。这里主要记录与工具、代码、系统相关的内容，
+      也包括一点安全实践和日常随笔。写下来的目的很简单：把零散的经验整理成可复用的笔记。
+    </p>
+
+    <h2>关于我</h2>
+    <p>
+      我是 wKr，一名开源爱好者，平时喜欢折腾命令行、自托管服务和各种轻量工具。
+      相比「最炫的技术」，我更在意一套方案是否简单、可靠、能被长期维护。
+    </p>
+    <ul>
+      <li>GitHub：<a href="https://github.com/Krits03" target="_blank" rel="noopener noreferrer">@Krits03</a></li>
+      <li>邮箱：<a href="mailto:me@wkr-dev.top">me@wkr-dev.top</a></li>
+    </ul>
+
+    <h2>本站信息</h2>
+    <table>
+      <thead>
+        <tr><th>项目</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>站点</td><td>{SITE.title}（{SITE.subtitle}）</td></tr>
+        <tr><td>建站</td><td>{SITE.since}</td></tr>
+        <tr><td>引擎</td><td>Astro 7 + astro-erudite v2（原生 CSS，无 UI 框架）</td></tr>
+        <tr><td>评论</td><td>Twikoo（自建服务）+ Cap 人机验证</td></tr>
+        <tr><td>统计</td><td>Umami 与 Cloudflare Insights，均不采集个人隐私</td></tr>
+        <tr><td>订阅</td><td><a href="/rss.xml">RSS</a></td></tr>
+      </tbody>
+    </table>
+
+    <h2>内容许可</h2>
+    <p>
+      除特别注明外，本站原创内容采用
+      <a href={SITE.copyrightUrl} target="_blank" rel="noopener noreferrer"
+        >{SITE.copyright}</a
+      >
+      协议授权：可以分享与改编，请署名、非商业使用，并以相同方式共享。
+      转载时请附上原文链接。
+    </p>
+  </prose-content>
+</Layout>

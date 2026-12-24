@@ -1,0 +1,120 @@
+---
+import BlogCard from "@/components/BlogCard.astro"
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { SITE } from "@/consts"
+import { getPosts, getTags } from "@/lib/content"
+
+const posts = await getPosts()
+const tags = await getTags()
+---
+
+<Layout>
+  <MetaPage slot="head" />
+  <site-intro>
+    <h1>{SITE.title}</h1>
+    <p class="tagline">{SITE.subtitle} · 分享知识，记录实践</p>
+    <p>
+      你好，我是 wKr，一名开源爱好者。这里用来存放技术笔记、踩坑记录与偶尔的随手想法——
+      写给未来的自己，也希望能帮到恰好路过的人。
+    </p>
+  </site-intro>
+
+  <section>
+    <h2>最近文章</h2>
+    <ul>
+      {posts.slice(0, 5).map((post) => <BlogCard post={post} />)}
+    </ul>
+    <a class="more" href="/blog">查看全部文章 →</a>
+  </section>
+
+  <section>
+    <h2>分类</h2>
+    <ul class="tag-list">
+      {[...tags].map(([tag, items]) => (
+          <li>
+            <a href={`/tags/${tag}`}>#{tag}<span>{items.length}</span></a>
+          </li>
+        ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  site-intro {
+    display: block;
+    margin-block-end: var(--space-l);
+
+    h1 {
+      font-size: var(--step-3);
+      line-height: calc(var(--leading-offset) + 1em);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .tagline {
+      margin-block-start: var(--space-3xs);
+      font-size: var(--step-0);
+      color: var(--muted-foreground);
+    }
+
+    > p:last-child {
+      margin-block-start: var(--space-s);
+      font-size: var(--step-0);
+      color: var(--muted-foreground);
+    }
+  }
+
+  section {
+    display: block;
+    margin-block-start: var(--space-l);
+
+    h2 {
+      margin-block-end: var(--space-s);
+      font-size: var(--step-1);
+      line-height: calc(var(--leading-offset) + 1em);
+      font-weight: var(--font-weight-medium);
+    }
+
+    > ul:not(.tag-list) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+
+    .more {
+      display: inline-block;
+      margin-block-start: var(--space-s);
+      font-size: var(--step--1);
+      color: var(--muted-foreground);
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+
+      a {
+        display: inline-block;
+        padding-inline: var(--space-2xs);
+        font-size: var(--step--1);
+        color: var(--muted-foreground);
+        background-color: color-mix(in oklab, var(--muted) 50%, transparent);
+        border-radius: var(--radius-full);
+        text-decoration-line: none;
+
+        &:hover {
+          color: var(--foreground);
+        }
+
+        span {
+          margin-inline-start: var(--space-3xs);
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+</style>

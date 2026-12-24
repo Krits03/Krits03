@@ -1,0 +1,75 @@
+---
+---
+
+<section class="comments" aria-label="评论">
+  <h2>评论</h2>
+  <div id="twikoo-comment" data-twikoo></div>
+</section>
+
+<link rel="stylesheet" href="/site-res/twikoo.css" />
+
+<style is:global>
+  :root {
+    --c-text-1: var(--foreground);
+    --c-text-2: var(--muted-foreground);
+    --c-text-3: var(--muted-foreground);
+    --c-bg: var(--background);
+    --c-bg-2: var(--gray-2);
+    --c-bg-3: var(--gray-3);
+    --c-border: var(--border);
+    --c-primary: #208870;
+    --c-primary-soft: #20887026;
+    --c-accent: #3d64ff;
+    --c-accent-soft: #3d64ff26;
+    --c-success: #4a9e6b;
+    --c-warning: #c4852c;
+    --c-error: #d1494e;
+    --font-basic: var(--font-sans);
+  }
+</style>
+
+<style>
+  .comments {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-m);
+    border-block-start: 2px solid var(--border);
+
+    h2 {
+      margin-block-end: var(--space-s);
+      font-size: var(--step-1);
+      line-height: calc(var(--leading-offset) + 1em);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+</style>
+
+<script is:inline>
+  window.CAP_CUSTOM_WASM_URL = "/site-res/cap/cap_wasm_bg.wasm"
+  window.CAP_CUSTOM_HASHWX_URL = "/site-res/cap/hashwx.wasm"
+  window.CAP_PAKO_URL = "/site-res/cap/pako_inflate.min.js"
+</script>
+<script is:inline src="/site-res/cap/cap.min.js" defer></script>
+<script
+  is:inline
+  src="https://s4.zstatic.net/npm/twikoo@2.0.18/dist/twikoo.min.js"
+  defer
+></script>
+<script is:inline>
+  const initComments = () => {
+    const el = document.getElementById("twikoo-comment")
+    if (!el) return
+    if (typeof window.twikoo === "undefined") {
+      el.textContent = "评论服务暂时无法加载，请稍后刷新重试。"
+      return
+    }
+    window.twikoo.init({
+      envId: "https://twikoo.kr-zhan.top/.netlify/functions/twikoo/",
+      el: "#twikoo-comment",
+      lang: "zh-CN",
+    }).catch(() => {
+      el.textContent = "评论加载失败，请稍后再试。"
+    })
+  }
+  if (document.readyState === "complete") initComments()
+  else addEventListener("load", initComments, { once: true })
+</script>
