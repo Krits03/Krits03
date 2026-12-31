@@ -174,7 +174,7 @@ watch(() => colorMode.value, () => {
 })
 
 /** 评论区链接守卫 */
-useEventListener(commentEl, 'click', (e) => {
+useEventListener(commentEl, 'click', async (e) => {
 	if (!(e.target instanceof Element))
 		return
 
@@ -188,13 +188,15 @@ useEventListener(commentEl, 'click', (e) => {
 	e.preventDefault()
 	popoverEl.value?.hide()
 
-	popoverJumpTo.value = safelyDecodeUriComponent(popoverTarget.href)
+	const rectIndex = [...popoverTarget.getClientRects()].findIndex(r => e.clientY >= r.top && e.clientY <= r.bottom)
+	popoverJumpTo.value = popoverTarget.href
 	popoverBind.value = {
-		getReferenceClientRect: () => popoverTarget.getBoundingClientRect(),
+		getReferenceClientRect: () => popoverTarget.getClientRects()[rectIndex] ?? popoverTarget.getBoundingClientRect(),
 		triggerTarget: popoverTarget,
 	}
 
-	nextTick(checkUndoable)
+	await nextTick()
+	checkUndoable()
 	popoverEl.value?.show()
 }, { capture: true })
 
@@ -210,7 +212,7 @@ function undo() {
 }
 
 function confirmOpen() {
-	window.open(popoverInputEl.value?.textContent, '_blank')
+	window.open(popoverInputEl.value?.textContent, '_blank', 'noopener')
 }
 
 // 评论区美化样式：随评论组件一起按需加载，避免进 nuxt.config 的 css 打包全局生效。
