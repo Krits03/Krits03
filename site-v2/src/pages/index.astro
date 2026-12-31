@@ -1,0 +1,38 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+import { SITE } from "@/consts"
+---
+
+<Layout>
+  <MetaPage slot="head" />
+  <intro-block>
+    <h1>{SITE.title}</h1>
+    <p>{SITE.description}</p>
+    <p>
+      这里记录我在开发、技术与日常中的所见所想。文章托管于
+      <a href="/blog">博客</a>
+      页面，也可以通过
+      <a href="/rss.xml">RSS</a>
+      订阅更新。
+    </p>
+  </intro-block>
+</Layout>
+
+<style>
+  intro-block {
+    display: block;
+
+    h1 {
+      font-size: var(--step-3);
+      line-height: calc(var(--leading-offset) + 1em);
+      font-weight: var(--font-weight-medium);
+      color: var(--foreground);
+    }
+
+    p {
+      margin-block-start: var(--space-xs);
+      color: var(--muted-foreground);
+    }
+  }
+</style>

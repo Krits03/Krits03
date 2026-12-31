@@ -1,0 +1,30 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout>
+  <MetaPage slot="head" title="友链" description="与本站交换友链的申请方式与要求" />
+  <prose-content>
+    <h2 id="apply">申请友链</h2>
+    <ul>
+      <li><strong>申请要求</strong>：原则上与多数独立博客的友链要求一致</li>
+      <li>
+        <strong>申请方式</strong>：在文章评论区留言或发送邮件到 <code>me@wkr-dev.top</code>
+        <ul>
+          <li>标题注明 <code>友链申请: 你的昵称</code></li>
+          <li>以任意形式（指向信息的 URL、自然语言、编程语言）附上友链信息：</li>
+        </ul>
+      </li>
+    </ul>
+    <pre is:raw><code class="language-ts">export default {
+  title: "博客名称",
+  desc: "博客描述",
+  link: "博客地址",
+  avatar: "个人头像",
+} satisfies Friend</code></pre>
+    <ul>
+      <li>信息可能会被适当修改，以保证展示效果</li>
+    </ul>
+  </prose-content>
+</Layout>

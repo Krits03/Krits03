@@ -1,0 +1,71 @@
+---
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
+---
+
+<Layout>
+  <MetaPage slot="head" title="关于" description="关于我和我的博客" />
+  <prose-content>
+    <p>
+      这里是 wkr 的个人博客。平时把一些零碎想法，事情写在这儿。也算个开源爱好者，看到有意思的项目就忍不住想动手折腾一下。
+    </p>
+    <h2 id="who-am-i">我是谁</h2>
+    <ul>
+      <li>昵称 <strong>wkr</strong>，也写作 <code>Kr</code>，GitHub 上是 <a href="https://github.com/Krits03" target="_blank" rel="noopener noreferrer">Krits03</a></li>
+      <li>一名学生，开源爱好者，业余时间喜欢自己玩点东西</li>
+    </ul>
+    <h2 id="about-this-site">这个站点</h2>
+    <p>
+      站点于 2026 年 3 月上线，初版用
+      <a href="https://github.com/L33Z22L11/blog-v3" target="_blank" rel="noopener noreferrer">Clarity</a>
+      搭的（主题名 Clarity，作者是纸鹿Zhilu），我在它基础上改了不少自己的东西。2026 年 12 月迁移至
+      <a href="https://github.com/jktrn/astro-erudite" target="_blank" rel="noopener noreferrer">astro-erudite</a>
+      主题，基于 Astro 重新构建。
+    </p>
+    <p>文章大致分这么几类：</p>
+    <ul>
+      <li><strong>技术</strong>：工具、系统、部署、排障这类能直接复用的操作经验</li>
+      <li><strong>开发</strong>：代码实现、工程实践、开发方法</li>
+      <li><strong>安全</strong>：漏洞、CTF、恶意软件和安全事件分析</li>
+      <li><strong>杂谈</strong>：观点讨论、复盘反思、行业或产品观察</li>
+      <li><strong>生活</strong>：记录叙事，个人经历和日常片段</li>
+    </ul>
+    <h2 id="tech-stack">技术栈</h2>
+    <p>主要几层大概是这样：</p>
+    <table>
+      <thead>
+        <tr><th>层</th><th>用的东西</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>框架</td><td>Astro + TypeScript</td></tr>
+        <tr><td>主题</td><td><a href="https://github.com/jktrn/astro-erudite" target="_blank" rel="noopener noreferrer">astro-erudite</a></td></tr>
+        <tr><td>托管</td><td>Vercel</td></tr>
+        <tr><td>代码高亮</td><td>Expressive Code</td></tr>
+        <tr><td>包管理</td><td>pnpm</td></tr>
+      </tbody>
+    </table>
+    <p>
+      由于大量对博客站的提交，导致...
+      <img
+        src="https://github-card.kr033.top/api/cards/most-commit-language?username=Krits03&theme=default&animation=stagger"
+        alt="Krits03 的 GitHub 提交语言统计卡片"
+        loading="lazy"
+      />
+    </p>
+    <h2 id="projects">折腾记录</h2>
+    <p>博客一直在改，评论图床那套写过一篇：</p>
+    <ul>
+      <li>
+        <strong><a href="/blog/blob-s3-imgbed">blob-s3-imgbed：把 Vercel Blob 改造成 S3 兼容图床</a></strong>——把 Vercel Blob 包装成 S3 兼容 + 简单 HTTP 双接口的对象存储网关。
+      </li>
+    </ul>
+    <h2 id="find-me">找到我</h2>
+    <ul>
+      <li><strong>GitHub</strong>：<a href="https://github.com/Krits03" target="_blank" rel="noopener noreferrer">Krits03</a></li>
+      <li><strong>邮箱</strong>：<code>me@wkr-dev.top</code></li>
+      <li><strong>站点状态</strong>：<a href="https://status.wkr-dev.top/" target="_blank" rel="noopener noreferrer">status.wkr-dev.top</a></li>
+      <li><strong>订阅</strong>：<a href="/rss.xml">RSS</a></li>
+    </ul>
+    <p>完... 233~</p>
+  </prose-content>
+</Layout>

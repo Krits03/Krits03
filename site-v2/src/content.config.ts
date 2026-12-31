@@ -1,0 +1,38 @@
+import { glob } from "astro/loaders"
+import { defineCollection, reference } from "astro:content"
+import { z } from "astro/zod"
+
+const authors = defineCollection({
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/authors",
+  }),
+  schema: z.object({
+    name: z.string(),
+    pronouns: z.string().optional(),
+    avatar: z.string(),
+    bio: z.string().optional(),
+    mail: z.email().optional(),
+    socials: z.record(z.string(), z.url()).optional(),
+  }),
+})
+
+const blog = defineCollection({
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/blog",
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    order: z.number().optional(),
+    tags: z.array(z.string()).optional(),
+    authors: z.array(reference("authors")),
+    image: z.string().optional(),
+    draft: z.boolean().optional(),
+  }),
+})
+
+export const collections = { blog, authors }
