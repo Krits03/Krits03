@@ -75,11 +75,8 @@ const blogConfig = {
 
 	/** 向 <head> 中添加脚本 */
 	scripts: [
-		// Umami 官方云统计（cloud.umami.is）
-		// 更新脚本：curl -sL https://cloud.umami.is/script.js -o public/site-res/umami.js
-		{ 'src': '/site-res/umami.js', 'data-website-id': 'dce6932a-f94e-4645-8826-bb290a044d40', 'defer': true },
-		// 自己网站的 Cloudflare Insights 统计服务
-		{ 'src': 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': '{"token": "4ae7cffe5f8246079a0890511f066c21"}', 'defer': true },
+		// 自托管统计分析（insight.kr-zhan.top），每页仅加载一次
+		{ 'src': 'https://insight.kr-zhan.top/script.js?siteId=a0454010-b2a9-4cc9-b5c5-c5890ac1815c', 'defer': true },
 		// Cap 人机验证组件的内部依赖：Cap 默认从 cdn.jsdelivr.net 取 wasm 与 pako 解压库，该域名在国内不稳定。
 		// 已本地化到 public/site-res/cap/ 同源加载（镜像站不可靠：npmmirror 只在部分边缘节点回 ACAO，zstatic 对 .wasm 直接 451）。
 		// wasm 版本需与组件内部写死的版本一致（当前 0.0.8），升级组件时同步更新：
