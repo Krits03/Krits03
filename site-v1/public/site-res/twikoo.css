@@ -1,8 +1,26 @@
 /*!
  * Twikoo 美化样式 · v2
  * ------------------------------------------------------------------
- * 适配 Twikoo 2.x（本站已核对至 twikoo@2.0.18，自 2.0.9 升级）
+ * 适配 Twikoo 2.x（本站已核对至 twikoo@2.0.24，自 2.0.9 升级）
  * 站点：https://site.kr-zhan.top （Kr.Zhan · Nuxt）
+ *
+ * 2.0.18 → 2.0.24 样式核对（2026-12-31）：
+ *   dist/twikoo.css：2.0.18 为 24472 B（sha256 716467f1…503c），
+ *     2.0.24 增至 24527 B（9c28c922…d3ca），+55 B。
+ *   差异仅 1 个新选择器 .tk-cap-frame，无删除、无既有规则微调。
+ *   twikoo.min.js 的 tk-* 类名（kebab 口径：tk-[a-z0-9-]+ 全文匹配，
+ *   与下方旧记录的 162 系多口径并集，不可直接对比；相对差异才是重点）：
+ *     2.0.18 共 144 个 → 2.0.24 共 145 个，新增 1 个（tk-cap-frame）、删除 0 个。
+ *   tk-cap-frame 为 2.0.19 引入：Twikoo 内置 Cap 人机验证支持的前端 UI，
+ *     是 tk-cap-container 内的 280×80 无边框 iframe（默认规则 border:0 + 定宽高，
+ *     本站已在「人机验证」区块为其补一条轻量协调规则，见 §人机验证 下方）。
+ *   版本间实质变更（均不涉及既有前端样式/DOM）：
+ *     · 2.0.21：两处安全修复（GHSA-prc2-6c76-6w7c、GHSA-h82c-qwgp-jwcx），
+ *       官方建议所有用户尽快升级 —— 本次升级的主因。
+ *     · 2.0.22：修复 2.0.21 评论地址校验过严回归（post:123 自定义标识恢复可用）。
+ *     · 2.0.24：新增可选 VPNDetection 反垃圾检测（默认关闭，纯服务端逻辑）。
+ *     · 2.0.19 / 2.0.20 / 2.0.23：以依赖升级与发布流水线维护为主。
+ *   结论：既有规则全部继续有效，仅需新增 tk-cap-frame 一条规则。
  *
  * 2.0.17 → 2.0.18 样式核对（2026-11-29）：
  *   twikoo.css 两版字节完全一致（sha256 716467f1…503c，24472 B），
@@ -594,7 +612,7 @@
 	font-weight: 600;
 }
 
-/* 人机验证（Turnstile / 极验）：确保浮层可见且不被裁切 */
+/* 人机验证（Turnstile / 极验 / Cap）：确保浮层可见且不被裁切 */
 #twikoo .tk-turnstile-container,
 #twikoo .tk-geetest-container,
 #twikoo .tk-cap-container {
@@ -604,6 +622,13 @@
 	border-radius: var(--tk-radius-sm);
 	padding: 0.25em;
 	box-shadow: var(--tk-shadow);
+}
+
+/* Cap 验证码 iframe（2.0.19+ 新增 tk-cap-frame）：容器已有卡片外观，
+   iframe 去边框、背景透明，避免暗色模式下加载瞬间白闪 */
+#twikoo .tk-cap-frame {
+	border: 0;
+	background-color: transparent;
 }
 
 /* 图片灯箱
